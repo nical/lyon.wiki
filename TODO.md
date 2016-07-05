@@ -2,9 +2,9 @@
 ## [in progress] Implement the new fill tesselator
 the "new" fill tesselator is the third redisgn of the tesselation algorithm in order to support cases that were not supported by the previous versions. 
 The work is currently happening in the [experimental](https://github.com/nical/lyon/tree/experimental) branch:
- * Use cgmath instead of vodk_math for vector maths.
- * Move to integer coordinates internally.
- * Properly support overlapping edges.
+ * [x] Use euclid instead of vodk_math for vector maths.
+ * [ ] Move to integer coordinates internally.
+ * [ ] Properly support overlapping edges.
 
 Other work on the tesselator itself should be held off until this is merged to master (hopefully soon).
 
@@ -55,7 +55,7 @@ Right now the focus is on implementing a good tesselator as the foundation of th
  * D3D11 (because for a lot of windows users, GL drivers are terrible). This is probably the most important backend if this library is going to ship in Servo/Gecko some day.
  * OpenGL with more modern features if we can get anything out of that.
  * Vulkan or [Vulkano](https://crates.io/crates/vulkano) for fun.
- * [Glium](https://crates.io/crates/glium) (separately from the GL backends because Servo is using GL directly) glium is so much nicer to use and is widely used by the rust community.
+ * Glium or Gfx (separately from the GL backends because Servo is using GL directly).
 
 ## [TODO] Integrate is Servo/WebRender
 Servo needs a way to render SVG elements and the servo team has shown interest in integrating this work.
