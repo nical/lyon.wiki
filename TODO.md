@@ -63,7 +63,7 @@ Right now the focus is on implementing a good tessellator as the foundation of t
  * Vulkan or [Vulkano](https://crates.io/crates/vulkano) for fun.
  * Glium or Gfx (separately from the GL backends because Servo is using GL directly).
 
-## Integrate is Servo/WebRender
+## Integrate into Servo/WebRender
 Servo needs a way to render SVG elements and the servo team has shown interest in integrating this work.
 WebRender (Servo's graphics engine) renders all of the custom/complex elements to a texture that is them sampled from in the last rendering pass. In a nutshell we need to take servo's display list as input, render SVG-specific items into a texture and add the necessary glue code for WebRender to use the result.
 
