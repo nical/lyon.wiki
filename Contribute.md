@@ -8,7 +8,7 @@ There is a rough [TODO list in the wiki](https://github.com/nical/lyon/wiki/TODO
 
 Since the library is at a very early stage, a good way to contribute is also simply to play around with it, provide feedback and file issues when encountering bugs.
 
-If you want to contribute to the tesselator itself or learn about how it works, you should probably read the tesselator wiki page that contains some explanation. The page is very incomplete at the moment but hopefully more content will be added soon.
+If you want to contribute to the tesselator itself or learn about how it works, you should probably read the [tesselator wiki page](https://github.com/nical/lyon/wiki/Tesselator) that contains some explanation about the algorithm. The page is very incomplete at the moment but hopefully more content will be added soon.
 
 To see the tesselator in action, run the example program in the examples/glium_tess/ directory.
 
