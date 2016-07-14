@@ -8,9 +8,9 @@ There is a rough [TODO list in the wiki](https://github.com/nical/lyon/wiki/TODO
 
 Since the library is at a very early stage, a good way to contribute is also simply to play around with it, provide feedback and file issues when encountering bugs.
 
-If you want to contribute to the tesselator itself or learn about how it works, you should probably read the [tesselator wiki page](https://github.com/nical/lyon/wiki/Tesselator) that contains some explanation about the algorithm. The page is very incomplete at the moment but hopefully more content will be added soon.
+If you want to contribute to the tessellator itself or learn about how it works, you should probably read the [tessellator wiki page](https://github.com/nical/lyon/wiki/Tessellator) that contains some explanation about the algorithm. The page is very incomplete at the moment but hopefully more content will be added soon.
 
-To see the tesselator in action, run the example program in the examples/glium_tess/ directory.
+To see the tessellator in action, run the example program in the examples/glium_tess/ directory.
 
 # Branches
 * The [master](https://github.com/nical/lyon/tree/master) branch contains the latest release.
@@ -23,11 +23,11 @@ It is usually best to rebase external contributions on top of the inbound branch
 A "release" means publishing to crates.io.
 
 # Testing
-run `cargo test` in the tesselator/ directory (where most of the work is happening currently). or `./all.sh test` from the root directory.
+run `cargo test` in the tessellator/ directory (where most of the work is happening currently). or `./all.sh test` from the root directory.
 
-Most of the interesting tests are towards the bottom of [tesselation/src/path_fill.rs](https://github.com/nical/lyon/blob/inbound/tesselation/src/path_fill.rs). A lot of them try to trigger specific code paths in the tesselator, and many of them are rendering the same path a few thousand times rotated at different angles to improve the likelihood of finding corner cases.
+Most of the interesting tests are towards the bottom of [tessellation/src/path_fill.rs](https://github.com/nical/lyon/blob/inbound/tessellation/src/path_fill.rs). A lot of them try to trigger specific code paths in the tessellator, and many of them are rendering the same path a few thousand times rotated at different angles to improve the likelihood of finding corner cases.
 
-If the tesselator fails on a certain path, the lyon_extra::debugging::find_reduced_test_case function is very useful as it will try to simplify the path until the bug is not reproduced anymore, and print the most reduced test case it could find to stdout. This makes debugging a lot easier.
+If the tessellator fails on a certain path, the lyon_extra::debugging::find_reduced_test_case function is very useful as it will try to simplify the path until the bug is not reproduced anymore, and print the most reduced test case it could find to stdout. This makes debugging a lot easier.
 
 # License
 
