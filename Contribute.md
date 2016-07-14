@@ -8,6 +8,10 @@ There is a rough [TODO list in the wiki](https://github.com/nical/lyon/wiki/TODO
 
 Since the library is at a very early stage, a good way to contribute is also simply to play around with it, provide feedback and file issues when encountering bugs.
 
+If you want to contribute to the tesselator itself or learn about how it works, you should probably read the tesselator wiki page that contains some explanation. The page is very incomplete at the moment but hopefully more content will be added soon.
+
+To see the tesselator in action, run the example program in the examples/glium_tess/ directory.
+
 # Branches
 * The [master](https://github.com/nical/lyon/tree/master) branch contains the latest release.
 * Previous releases have their own branch named after their version numbers (for example [branch 0.0.3](https://github.com/nical/lyon/tree/0.0.3))
