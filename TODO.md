@@ -1,24 +1,24 @@
 
 ## [in progress] Implement the new fill tesselator
-the "new" fill tesselator is the third redisgn of the tesselation algorithm in order to support cases that were not supported by the previous versions. 
-The work is currently happening in the [experimental](https://github.com/nical/lyon/tree/experimental) branch:
+the "new" fill tesselator is the third redesign of the tesselation algorithm in order to support cases that were not supported by the previous versions. 
+The work landed in the [inbound](https://github.com/nical/lyon/tree/inbound) branch:
  * [x] Use euclid instead of vodk_math for vector maths.
- * [ ] Move to integer coordinates internally.
+ * [x] Move to integer coordinates internally.
+ * [ ] Automatically set a good scale factor for the tesselator's internal coordinate space.
  * [ ] Properly support overlapping edges.
 
 Other work on the tesselator itself should be held off until this is merged to master (hopefully soon).
 
 ## [TODO] Support quadratic bezier curves in the tesselator
 Currently the tesselator only support flattened paths. It is a good start but it means that all curve segments in paths must be approximated into sequences of line segments before running the tesselator which uses a lot of memory and is zoom-dependent.
-We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tesselate them separately. Another advantage is that the "interior" of the shape that does not contains the bezier segment is independent of the zoom and level of detail, which means that we can skip the most expensive part of the tesselation and only re-tesselate the curves when zooming in and out.
-Last but not least it lets us choose not to tesselate curves at all, and render them in a fragment shader as presented in the Loop-Blinn paper, or using a tesselation shader.
-To sum it up, having support for quadratic bezier curves in the tesselator opens the door to a lot of optimizations and add flexibility to the renderer.
+We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tesselate them separately (either on the CPU, on the GPU with a fragment shader (Loop-Blinn) or with a tesselation shader).
+With this, the most expensive part of the tesselation would only be done one per path and would not need to be re-computed while zooming in and out.
 
 To get there we need:
- * (easy) Implement some basic math such as:
-  * Approximating cubic bezier segments with a sequence of quadratic segements.
-  * compute the intersections between quadratic bezier segments.
- * (hard) intergate in the fill tesselator.
+ [ ] (easy) Implement some basic math such as:
+  [ ] Approximating cubic bezier segments with a sequence of quadratic segements.
+  [ ] compute the intersections between quadratic bezier segments.
+ [ ] (hard) intergate in the fill tesselator or write a new tesselator.
 
 ## [TODO] Implement vertex-aa
 Vertex anti-aliasing consists in extruding a one pixel wide strip around the edge of a shape with a gradient on the transparency. This technique is used by Direct2D, Scaleform and other vector graphics technologies.
@@ -30,7 +30,7 @@ Proper (SVG-compliant) path stroking is hard. We have a naïve implementation th
 I have not looked into that much yet, but I assume that the "simplest" solution is to generate a fill shape from a stroke path and run it through the fill tesselator. The best way is probably to look at an open-source project that already implements this stroke-to-path feature (Inkscape for example).
 
 ## [TODO] Improve the Path data structure
-The current path data-structure isn't very flexible nor space-efficient.
+The current path data-structure isn't very flexible nor space-efficient. The tesselator only needs to iterate the path (no need for random access vertices or reverse-iteration anymore), so we can move to a representation that is closer to what cairo/skia does. In addition it would be nice to be able to store extra optional information per vertex (for example a stroke-width).
 
 ## [TODO] Add a toy software triangle rasterizer for ref-testing
 The goal of this project is to focus on rendering on the GPU, but having a simple triangle rasterizer on the CPU would help with automated reference testing (render something and compare it with a reference image).
