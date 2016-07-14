@@ -1,6 +1,6 @@
 # Contributing
 
-This project is currently a spare-time thing mostly written by [Nicolas Silva](https://github.com/nical). You can find me on the #rust, #rust-gamedev and #rust-fr irc channels at irc.mozilla.org, or at [@nicalsilva](https://twitter.com/nicalsilva) on twitter.
+This project is currently a spare-time thing mostly written by [Nicolas Silva](https://github.com/nical). You can find me on the #rust, #rust-gamedev and #rust-fr irc channels at irc.mozilla.org (nick name: nical), or [@nicalsilva](https://twitter.com/nicalsilva) on twitter.
 
 I would be very happy to welcome pull requests and add you to the list of [awesome contributors](https://github.com/nical/lyon/wiki/Contributors).
 
