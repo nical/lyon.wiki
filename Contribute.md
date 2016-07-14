@@ -28,3 +28,7 @@ run `cargo test` in the tesselator/ directory (where most of the work is happeni
 Most of the interesting tests are towards the bottom of [tesselation/src/path_fill.rs](https://github.com/nical/lyon/blob/inbound/tesselation/src/path_fill.rs). A lot of them try to trigger specific code paths in the tesselator, and many of them are rendering the same path a few thousand times rotated at different angles to improve the likelihood of finding corner cases.
 
 If the tesselator fails on a certain path, the lyon_extra::debugging::find_reduced_test_case function is very useful as it will try to simplify the path until the bug is not reproduced anymore, and print the most reduced test case it could find to stdout. This makes debugging a lot easier.
+
+# License
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
