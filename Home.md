@@ -1,5 +1,5 @@
 Welcome to the lyon wiki!
 
-Read the [tesselator page](https://github.com/nical/lyon/wiki/Tesselator) to find out about how the tesselator works.
+Read the [tessellator page](https://github.com/nical/lyon/wiki/Tessellator) to find out about how the tessellator works.
 
 If you are interested in contributing, there is a [rough list of things to do](https://github.com/nical/lyon/wiki/TODO).
