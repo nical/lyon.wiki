@@ -6,7 +6,7 @@ We vaguely refer to "the tessellator" in this wiki to talk about the algorithm t
 
 The tessellation primitives are all implemented in the [lyon_tessellation crate](https://crates.io/crates/lyon_tessellation) under the [tessellation/src/](https://github.com/nical/lyon/tree/master/tessellation/src) folder of this repository.
 
-This document will focus on the general purpose fill tessellator implemented in [path_teselator.rs](https://github.com/nical/lyon/blob/master/tessellation/src/path_tessellator.rs).
+This document will focus on the general purpose fill tessellator implemented in [path_fill.rs](https://github.com/nical/lyon/blob/master/tessellation/src/path_fill.rs).
 
 See also the Wikipedia page on the topic of [polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) (we use triangulation and tessellation interchangeably).
 
