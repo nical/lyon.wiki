@@ -4,7 +4,9 @@ This project is currently a spare-time thing mostly written by [Nicolas Silva](h
 
 I would be very happy to welcome pull requests and add you to the list of [awesome contributors](https://github.com/nical/lyon/wiki/Contributors).
 
-There is a rough [TODO list in the wiki](https://github.com/nical/lyon/wiki/TODO).
+You can have a look at the [github issues](https://github.com/nical/lyon/issues). Some of them have the [contrib label](https://github.com/nical/lyon/issues?q=is%3Aissue+is%3Aopen+label%3Acontrib) indicating they are approachable for a first contribution (Not to say you should not try to contribute to other issues! The other ones just require more knowledge and work to get through). 
+
+There is also a rough [TODO list in the wiki](https://github.com/nical/lyon/wiki/TODO).
 
 Since the library is at a very early stage, a good way to contribute is also simply to play around with it, provide feedback and file issues when encountering bugs.
 
