@@ -38,10 +38,14 @@ A *Span* is the area between two edges of the sweep-line representing the inters
 ## lyon::tessellation::FillTessellator
 
 The tessellator takes a path as parameter, and starts by building list of edges sorted from top to bottom.
-All coordinates are internally expressed as integers (using a scaling factor to set the precision). output triangles are converted back to the inpout floating-point space.
+All coordinates are internally expressed as integers (using a scaling factor to set the precision). output triangles are converted back to the input floating-point space.
 The main tessellator loop accumulates all of the edges that start at the current position of the sweep line, processes the of all the accumulated events at once and move on to the next position.
 
-This "processing the current position" part conatins most of the interesting logic. We first go through the sweep line to find edges that terminate at the current position, remove them from the sweep line and add the new edges we accumulated. Depending on the number of edges below and above the sweep line, the process of removing and adding edges happens in different ways. (TODO: explain this, In the mean-time, refer to the implementaion of tessellation::path_fill::FillTessellator::process_vertex in [path_fill.rs](https://github.com/nical/lyon/blob/inbound/tessellation/src/path_fill.rs)).
+This "processing the current position" part contains most of the interesting logic. We first go through the sweep line to find edges that terminate at the current position, remove them from the sweep line and add the new edges we accumulated. Depending on the number of edges below and above the sweep line, the process of removing and adding edges happens in different ways. (TODO: explain this, In the mean-time, refer to the implementation of tessellation::path_fill::FillTessellator::process_vertex in [path_fill.rs](https://github.com/nical/lyon/blob/inbound/tessellation/src/path_fill.rs)).
 
 ## Alternative approaches
 Path tessellation can also be implemented using the ear-clipping algorithm or [constrained delaunay triangulation](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This library does not implement them.
+
+# Interesting links
+
+ * [Skia path ops presentations](https://skia.org/dev/present/pathops)
