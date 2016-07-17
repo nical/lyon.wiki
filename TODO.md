@@ -7,9 +7,9 @@ The work landed in the [inbound](https://github.com/nical/lyon/tree/inbound) bra
  * [ ] Automatically set a good scale factor for the tessellator's internal coordinate space.
  * [ ] Properly support overlapping edges.
 
-Other work on the tessellator itself should be held off until this is merged to master (hopefully soon).
-
 ## Support quadratic bezier curves in the tessellator
+Issues contributing to this project have the [quadratic-tess label](https://github.com/nical/lyon/issues?q=is%3Aissue+is%3Aopen+label%3Aquadratic-tess).
+
 Currently the tessellator only support flattened paths. It is a good start but it means that all curve segments in paths must be approximated into sequences of line segments before running the tessellator which uses a lot of memory and is zoom-dependent.
 We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tessellate them separately (either on the CPU, on the GPU with a fragment shader (Loop-Blinn) or with a tessellation shader).
 With this, the most expensive part of the tessellation would only be done onece per path and would not need to be re-computed while zooming in and out.
@@ -64,6 +64,8 @@ Right now the focus is on implementing a good tessellator as the foundation of t
  * Glium or Gfx (separately from the GL backends because Servo is using GL directly).
 
 ## Integrate into Servo/WebRender
+Issues blocking this project have the [servo label](https://github.com/nical/lyon/issues?q=is%3Aissue+is%3Aopen+label%servo)
+
 Servo needs a way to render SVG elements and the servo team has shown interest in integrating this work.
 WebRender (Servo's graphics engine) renders all of the custom/complex elements to a texture that is them sampled from in the last rendering pass. In a nutshell we need to take servo's display list as input, render SVG-specific items into a texture and add the necessary glue code for WebRender to use the result.
 
