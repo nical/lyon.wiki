@@ -35,9 +35,6 @@ Proper (SVG-compliant) path stroking is hard. We have a naïve implementation th
 
 I have not looked into that much yet, but I assume that the "simplest" solution is to generate a fill shape from a stroke path and run it through the fill tessellator. The best way is probably to look at an open-source project that already implements this stroke-to-path feature (Inkscape for example).
 
-## Improve the Path data structure
-The current path data-structure isn't very flexible nor space-efficient. The tessellator only needs to iterate the path (no need for random access vertices or reverse-iteration anymore), so we can move to a representation that is closer to what cairo/skia does. In addition it would be nice to be able to store extra optional information per vertex (for example a stroke-width).
-
 ## Add a toy software triangle rasterizer for ref-testing
 The goal of this project is to focus on rendering on the GPU, but having a simple triangle rasterizer on the CPU would help with automated reference testing (render something and compare it with a reference image).
 Implementing this should be rather easy (doesn't need to be fast) and would be very helpful to improve testing. There is [an empty interface](https://github.com/nical/lyon/blob/master/extra/src/triangle_rasterizer.rs) that is waiting to be implemented.
