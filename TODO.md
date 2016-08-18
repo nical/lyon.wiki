@@ -12,7 +12,7 @@ Issues contributing to this project have the [quadratic-tess label](https://gith
 
 Currently the tessellator only support flattened paths. It is a good start but it means that all curve segments in paths must be approximated into sequences of line segments before running the tessellator which uses a lot of memory and is zoom-dependent.
 We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tessellate them separately (either on the CPU, on the GPU with a fragment shader (Loop-Blinn) or with a tessellation shader).
-With this, the most expensive part of the tessellation would only be done onece per path and would not need to be re-computed while zooming in and out.
+With this, the most expensive part of the tessellation would only be done once per path and would not need to be re-computed while zooming in and out.
 
 ![Illustration of the quadratic curve tessellation](https://github.com/nical/lyon/blob/master/assets/wiki/quadratic_tess.png)
 
