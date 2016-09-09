@@ -15,12 +15,11 @@ See also the Wikipedia page on the topic of [polygon triangulation](https://en.w
 The algorithm is based on the properties of [monotone polygons](https://en.wikipedia.org/wiki/Monotone_polygon)
 
 The y-monotone approach is well explained in the book [Computational Geometry, Algorithms and Applications](http://www.cs.uu.nl/geobook/). This book was the main source of knowledge when implementing the first versions of the tessellator. There are also some good explanations scattered around the web.
-A popular tessellator implementation also based on monotone polygons is the GLU tessellator which [libtess2](https://github.com/memononen/libtess2) is based on (mentioned here for reference). Lyon's tessellator, while exploiting the same mathematical properties, chose a very different approach when it comes to the actual implementation of the logic and data structures. GLU's tessellator makes heavy use of half-edge meshes with several passes to solve different geometrical problems, while our tessellator does not store the connectivity information in a data-structure and runs in one pass.
+A popular tessellator implementation also based on monotone polygons is the GLU tessellator which [libtess2](https://github.com/memononen/libtess2) is based on (mentioned here for reference). Lyon's tessellator, while exploiting the same mathematical properties, chose a very different approach when it comes to the actual implementation of the logic and data structures. GLU's tessellator makes heavy use of half-edge meshes with several passes to solve different geometrical problems (one pass to separate the initial shape into non-self-intersecting shapes, another pass to separate these shapes into y-monotone shapes, another pass to tessellate these shapes, etc.), while lyon's tessellator does not store the connectivity information in a data-structure and computes everything in a single pass.
 
 ## Sweep line
 
-
-Obviously, one can't simply take any three vertices and connect them to make a triangle until all vertices have been processed.
+Obviously, we can't simply take any three vertices and connect them to make a triangle until all vertices have been processed.
 A triangle's edge formed by connecting two vertices must not intersect other edges (and, of course, must not be outside the polygon), so we need to make sure somehow that these intersections don't occur. Testing each new edge for intersections against all other edges in the polygon would be much too expensive. We need to process vertices and edges in a way that provides us with interesting invariants so that we don't need to go through the entire geometry at every step.
 
 The tessellation is a [sweep-line algorithm](https://en.wikipedia.org/wiki/Sweep_line_algorithm) traversing the shape from top to bottom (by increasing y coordinate).
@@ -35,7 +34,7 @@ Using a sweep-line strategy helps with reducing the complexity of the problem at
 
 A *Span* is the area between two edges of the sweep-line representing the intersection between a piece of the inside of the and the sweep line.
 
-## lyon::tessellation::FillTessellator
+## lyon::tessellation::path_fill::FillTessellator
 
 The tessellator takes as parameter, a list of edges sorted from top to bottom.
 All coordinates are internally expressed as fixed point numbers.
@@ -80,9 +79,16 @@ The other advantages are:
 
 The bottom-line is, there are many ways we can go about rendering curves with different trade-offs, the important part is to put the infrastructure in place to separate rendering the curves and filling the rest of the shape.
 
+## lyon::tessellation::path_stroke::StrokeTessellator
+
+StrokeTessellator is a simplified and implemente implementation of strokes that extrude a strip of triangles along the path. This works well if the stroke is opaque, but isn't correct if the stroke is semi-transparent with self-overlapping areas, because these overlapping areas are covered by triangles several times (which is not what we want if the triangles are going to be rendered with alpha-blending).
+
+At the moment, the only way I can think of to support this properly is to turn the stroke into a fill shape and tessellate it with the fill tessellator.
 
 ## Alternative approaches
-Path tessellation can also be implemented using the ear-clipping algorithm or [constrained delaunay triangulation](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This library does not implement them.
+ * Path tessellation can also be implemented using the ear-clipping algorithm or [constrained delaunay triangulation](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This library does not implement them.
+ * Stencil-and-cover is a popular way to do path rendering because it is fairly easy to implement. However it requires a lot more memory accesses and render target switches. It is also hard to implement any anti-aliasing other than msaa (not impossible but hard enough to negate the initial simplicity advantage). The comparison between tessellation-based and stencil-based path rendering is a fair bit more complicated than this, and it would be worth experimenting with the stencil approach as well in some cases.
+ * Some other shader-based approaches pack the curve information in a texture and use complicated fragment shaders to do the rendering. These techniques are interesting but heavily depend on floating point precision and robust drivers (due to the complexity of the shaders). In practice none of the implementations I have seen work reliably across a wide range of gpu hardware and drivers (especially problematic on mobile).
 
 # Interesting links
 
