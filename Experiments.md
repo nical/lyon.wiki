@@ -1,3 +1,5 @@
+Writing a path tessellator is hard. On the other hand, it makes it possible to experiment with things that would not be possible should we choose to rely on a third party tessellator (like the one provided by Direct2D).
+
 # Rendering curves
 
 Currently the fill tessellator only works on flattened paths. Curves are flattened before the tessellation algorithm is run for a given approximation tolerance which is dependent on the zoom level. This is not ideal because
@@ -36,8 +38,11 @@ The bottom-line is, there are many ways we can go about rendering curves with di
 
 # Clipped tessellation
 
-TODO
+If we know that part of the geometry is always going to be hidden because of a clipping rectangle, we could easily add a clip to the tessellator's API in order to not spend CPU time tessellating edges that are outside of the clip, and generate less geometry.
+
+It's probable that we'll just end up having a very large default clip always applied to ensure that no point go beyond the range that can be represented with the internal fixed point representation.
 
 # Tiled tessellation
 
-TODO
+An extension to the Clipped tessellation could be to tile the geometry. Each tile would be a clipped tessellation of a certain rectangular region of the path, and each tile could be tessellated in parallel.
+For very large vector graphics with many paths, being able to cull out tiles that are outside of the viewport could be useful. Currently it is easy to tile the output at the level of the GeometryBuilder (at the output of the tessellator), but this means that we have to tessellate the entire path in order to start showing tiles (which may be good enough). Tiling the geometry before the tessellation pass would make it possible to tessellate tiles on-demand.
