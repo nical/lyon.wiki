@@ -1,28 +1,14 @@
-
-## [in progress] Implement the new fill tessellator
-the "new" fill tessellator is the third redesign of the tessellation algorithm in order to support cases that were not supported by the previous versions. 
-The work landed in the [inbound](https://github.com/nical/lyon/tree/inbound) branch:
- * [x] Use euclid instead of vodk_math for vector maths.
- * [x] Move to integer coordinates internally.
- * [ ] Automatically set a good scale factor for the tessellator's internal coordinate space.
- * [ ] Properly support overlapping edges.
-
 ## Support quadratic bezier curves in the tessellator
 Issues contributing to this project have the [quadratic-tess label](https://github.com/nical/lyon/issues?q=is%3Aissue+is%3Aopen+label%3Aquadratic-tess).
 
-Currently the tessellator only support flattened paths. It is a good start but it means that all curve segments in paths must be approximated into sequences of line segments before running the tessellator which uses a lot of memory and is zoom-dependent.
-We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tessellate them separately (either on the CPU, on the GPU with a fragment shader (Loop-Blinn) or with a tessellation shader).
-With this, the most expensive part of the tessellation would only be done once per path and would not need to be re-computed while zooming in and out.
+Currently the tessellator only supports flattened paths. It is a good start but it means that all curve segments in paths must be approximated into sequences of line segments before running the tessellator which uses a lot of memory and is zoom-dependent.
+We can take advantage of the fact that quadratic bezier curves are contained in the triangle formed by the three control points to tessellate them separately (either on the CPU, on the GPU with a fragment shader (Loop-Blinn), with a tessellation shader or other strategies).
 
-![Illustration of the quadratic curve tessellation](https://github.com/nical/lyon/blob/master/assets/wiki/quadratic_tess.png)
-
-On the left, a simple flattened shape (how the tessellator currently deals with curves). Curves are flattened into a sequence of line segments and as a result the tessellator needs to work with a lot of points.
-
-On the right, the same shape with the curves expressed as quadratic curve segements and separated from the tessellation. The interior in blue is tessellated using the generic tessellation algorithm, while the curves in orange are tessellated separately or rendered direcly on the GPU.
+See the ["Rendering curves (future)"](https://github.com/nical/lyon/wiki/Tessellator#rendering-curves-future) section in the tessellator page.
 
 To get there we need:
 * (easy) Implement some basic math such as:
- * [ ] Approximating cubic bezier segments with a sequence of quadratic segements.
+ * [ ] Approximating cubic bezier segments and arcs with a sequence of quadratic segments.
  * [ ] compute the intersections between quadratic bezier segments.
 * (hard) intergate in the fill tessellator or write a new tessellator.
 
@@ -47,7 +33,7 @@ Currently the focus is on building an SVG-compliant path tessellator, but there 
 The tessellator should stay in its own standalone crate and a lyon_svg crate should be added for this. lyon_svg should be backend-independent and the graphics API backends should go in their own crates.
 
 ## Add more SVG features
-Lots of things to do (too many things to list here). The best thing to do is to look at the SVG spec and see what would be the most useful and easiest features to add and work our way through. In principle it would be bets to focus on features that Servo does not already implement.
+Lots of things to do (too many things to list here). The best thing to do is to look at the SVG spec and see what would be the most useful and easiest features to add and work our way through. In principle it would be best to focus on features that Servo does not already implement.
 
 ## Render the SVG tiger
 The tiger is a bit like the hello-world of SVG renderers. It would be nice to look at what missing features we need to render it and add the tiger next to the rust logo in the lyon_extra crate.
