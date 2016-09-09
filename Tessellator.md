@@ -43,12 +43,14 @@ The main tessellator loop accumulates all of the edges that start at the current
 
 This "processing the current position" part contains most of the interesting logic. We first go through the sweep line to find edges that terminate at the current position, remove them from the sweep line and add the new edges we accumulated. Depending on the number of edges below and above the sweep line, the process of removing and adding edges happens in different ways. (TODO: explain this, In the mean-time, refer to the implementation of tessellation::path_fill::FillTessellator::process_vertex in [path_fill.rs](https://github.com/nical/lyon/blob/inbound/tessellation/src/path_fill.rs)).
 
-## Rendering curves
+## Rendering curves (present)
 
 Currently the fill tessellator only works on flattened paths. Curves are flattened before the tessellation algorithm is run for a given approximation tolerance which is dependent on the zoom level. This is not ideal because
  * When zooming in, the path should be re-tessellated in order to satisfy the same approximation threshold per device pixel.
  * The tessellation algorithm needs to process a lot more edges than if it was working with curves directly.
  * The resulting tessellation tends to contain more thin triangles than I'd like.
+
+## Rendering curves (future)
 
 The plan is to improve this by having the sweep line work with quadratic bezier segments instead of only line segments. The idea is to separate the tessellation of the curve segments form the rest of the interrior of the shape, as shown on the right in the figure below:
 
