@@ -37,11 +37,47 @@ A *Span* is the area between two edges of the sweep-line representing the inters
 
 ## lyon::tessellation::FillTessellator
 
-The tessellator takes a path as parameter, and starts by building list of edges sorted from top to bottom.
-All coordinates are internally expressed as integers (using a scaling factor to set the precision). output triangles are converted back to the input floating-point space.
+The tessellator takes as parameter, a list of edges sorted from top to bottom.
+All coordinates are internally expressed as fixed point numbers.
 The main tessellator loop accumulates all of the edges that start at the current position of the sweep line, processes the of all the accumulated events at once and move on to the next position.
 
 This "processing the current position" part contains most of the interesting logic. We first go through the sweep line to find edges that terminate at the current position, remove them from the sweep line and add the new edges we accumulated. Depending on the number of edges below and above the sweep line, the process of removing and adding edges happens in different ways. (TODO: explain this, In the mean-time, refer to the implementation of tessellation::path_fill::FillTessellator::process_vertex in [path_fill.rs](https://github.com/nical/lyon/blob/inbound/tessellation/src/path_fill.rs)).
+
+## Rendering curves
+
+Currently the fill tessellator only works on flattened paths. Curves are flattened before the tessellation algorithm is run for a given approximation tolerance which is dependent on the zoom level. This is not ideal because
+ * When zooming in, the path should be re-tessellated in order to satisfy the same approximation threshold per device pixel.
+ * The tessellation algorithm needs to process a lot more edges than if it was working with curves directly.
+ * The resulting tessellation tends to contain more thin triangles than I'd like.
+
+The plan is to improve this by having the sweep line work with quadratic bezier segments instead of only line segments. The idea is to separate the tessellation of the curve segments form the rest of the interrior of the shape, as shown on the right in the figure below:
+
+![Illustration of the quadratic curve tessellation](https://github.com/nical/lyon/blob/master/assets/wiki/quadratic_tess.png)
+
+On left side a flattened shape, and on the right the same shape with the curves in orange separated from the rest of the shape in blue. Each curve area is described by a triangle formed by the three quadratic curve points.
+Working this way the tessellator's sweep line has a lot less data to traverse, and the resulting tessellation of the blue part tends to avoid the thin triangle issue.
+The other advantages are:
+ * The blue part of the tessellation is resolution-independent, we can tessellate it once and never have to compute it again regardless of the zoom level.
+ * We can choose how to deal with the curves themselves (the orange part).
+  * Tessellate them on the CPU.
+    * trivial and cheap on the CPU side,
+    * the bottleneck would probably be transferring the vertices rather than tessellating them.
+    * the areas near the curvy edges still suffer from thin triangles 
+  * Tessellate them using a tessellation shader if available
+    * no more CPU->GPU trasnfer concerns
+    * still suffering from the thin triangles issue near the curvy edges
+  * Render the curves analytically in the fragment shader.
+    * no more thin triangle issue
+    * potentially expensive shader
+  * pre-render quadratic curve "masks" in a texture atlas at the required resolutions and sample from it.
+    * no thin triangles.
+    * need to try it out and see if it looks good. We probably only need to render a quadratic curve at a few resolutions.
+    * very simple shader, no need to treat the blue and orange areas separately.
+  * do the same texture atlas approach with signed distance fields instead of a mask
+    * a bit more complicated but may yield better results, not sure.
+
+The bottom-line is, there are many ways we can go about rendering curves with different trade-offs, the important part is to put the infrastructure in place to separate rendering the curves and filling the rest of the shape.
+
 
 ## Alternative approaches
 Path tessellation can also be implemented using the ear-clipping algorithm or [constrained delaunay triangulation](https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation). This library does not implement them.
