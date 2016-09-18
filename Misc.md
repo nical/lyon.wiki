@@ -6,7 +6,23 @@ Here is a list some thoughts in a rough state, mostly things learned along the w
 
 The tessellator-based approach implemented here is meant to be used to render paths covering a large amount of pixels. The idea is that the GPU is a lot better than the CPU at filling a large amount of pixels if we provide it with the information in the right form, so we go through a rather expensive tessellation process on the CPU side in order to be able to fill many pixels on the GPU at a reduced cost. For very small paths (most text in web pages for example), tessellation is probably not going to be the best trade-off, since generating the tessellation is may take as long as rasterizing the shape using a good CPU rasterizer.
 
+
 Some other path rendering strategies involve less CPU-side processing, and trade it with more complex fragment shaders. It would be interesting to experiment with the various strategies. I assume they'll have different performance profiles depending on the type of shapes and the resolution at which they are being rendered.
+
+
+The tessellator should be good at:
+ * Working reliably on any hardware that can render a triangle, even with old versions of OpenGL and whatnot.
+ * Simple integration in any gpu-based rendering pipeline, easy to batch with other types of meshes.
+ * Filling a lot of pixels (large full-screen SVG drawings, etc.).
+ * Less subject to driver bugs than any other approach I know.
+
+The main drawbacks:
+ * Expensive CPU-side preparation step that needs to happen at the first frame.
+ * Can generate a lot of geometry.
+
+
+I think that in the long run, GPUs will get flexible enough that the entire path rendering algorithm could happen on the GPU in the most efficient way relying mostly on things like compute shaders. It could already be the case on recent desktop GPUs, but for now a large part of the mobile hardware out there does not provide this kind of flexibility.
+
 
 # Using connectivity information in the algorithm
 
@@ -14,7 +30,7 @@ The first versions of the fill tessellator were using the connectivity of the ed
 
 The tessellator inherited this strategy from the computational geometry book in which the monotone polygon tessellation algortithm assumes an polygons with no self-intersection and therefore does not have to handle these types of problematic cases. 
 
-In order to fix this, the tessellator accumulates all edges that start at the current point and handle them all at once. This is adds a fair amount of complexity, but makes it possible to consider all cases including several pairs of edges intersecting at the same position.
+In order to fix this, the tessellator now accumulates all edges that start at the current point and handle them all at once. This is adds a fair amount of complexity, but makes it possible to consider all cases including several pairs of edges intersecting at the same position.
 
 Another benefit of working this way is that the tessellator is now independent from the path data structure. The input is a sorted list of edges that does not need to retain extra information connectivity information, and can be constructed from an iterator or built directly with the PathBuilder interface. As a result, if a program uses the tessellator with a custom path data structure (such as a half-edge mesh), tessellating does not require re-building a particular type of path object, as long as the custom path provides an iterator of path events or SVG events.
 
@@ -43,4 +59,6 @@ Path flattening used to be done in by PathBuilder, which meant that we would bui
 # Overdraw
 
 It would be interesting to render all overlapping shapes in one pass and only write to the frame buffer once, a bit like WebRender does. This would probably be a bit complicated to set up with a tessellator: The tessellated geometry would contain all paths and if one of the path start animating, the whole shape would need to be tessellated again. To do this we'd need to go back to using a path representation that stores the connectivity (half-edge mesh probably) and tessellate everything at once. It would certainly be more expensive on the CPU side (first frame), and cheaper on the GPU side (all frames) as long as all paths stay together.
+
+
 Other rendering approaches like the [vector texture](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/) would probably play better with the idea of minimal overdraw (maybe).
