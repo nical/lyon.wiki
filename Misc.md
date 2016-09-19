@@ -60,5 +60,6 @@ Path flattening used to be done in by PathBuilder, which meant that we would bui
 
 It would be interesting to render all overlapping shapes in one pass and only write to the frame buffer once, a bit like WebRender does. This would probably be a bit complicated to set up with a tessellator: The tessellated geometry would contain all paths and if one of the path start animating, the whole shape would need to be tessellated again. To do this we'd need to go back to using a path representation that stores the connectivity (half-edge mesh probably) and tessellate everything at once. It would certainly be more expensive on the CPU side (first frame), and cheaper on the GPU side (all frames) as long as all paths stay together.
 
+Or simply do the good old depth pre-pass trick for opaque paths (I suspect this will play better with msaa than vertex-aa, though). 
 
 Other rendering approaches like the [vector texture](http://wdobbie.com/post/gpu-text-rendering-with-vector-textures/) would probably play better with the idea of minimal overdraw (maybe).
