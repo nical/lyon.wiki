@@ -21,7 +21,7 @@ The other advantages are:
     * the bottleneck would probably be transferring the vertices rather than tessellating them.
     * the areas near the curvy edges still suffer from thin triangles 
   * Tessellate them using a tessellation shader if available
-    * no more CPU->GPU trasnfer concerns
+    * no more CPU->GPU transfer concerns
     * still suffering from the thin triangles issue near the curvy edges
   * Render the curves analytically in the fragment shader.
     * no more thin triangle issue
