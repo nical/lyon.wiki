@@ -1,4 +1,4 @@
-# Reviers
+# Reviewers
 
 * [Nicolas Silva (Nical)](https://github.com/nical)
 
