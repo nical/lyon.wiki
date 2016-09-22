@@ -33,6 +33,7 @@ Source code: https://github.com/google/skia
 
 * Seems to be using a mix of:
   * tessellation
+    * Half-edge mesh internal representation for paths
   * stencil-and-cover
   * software fallback with texture upload
 
@@ -45,5 +46,14 @@ TODO: I need to check this, but the code at least contains all of the above.
 
 ## Glyphy
 
+Source code: https://github.com/behdad/glyphy
+
 * Vector texture
   * Very little cpu work but sensible to driver bugs
+
+## Libtess2
+
+Source code: https://github.com/memononen/libtess2
+
+* Fork of the GLU tessellator
+  * Half-edge mesh internal representation for paths
