@@ -2,6 +2,6 @@ Welcome to the lyon wiki!
 
 Read the [tessellator page](https://github.com/nical/lyon/wiki/Tessellator) to find out about how the tessellator works.
 
-If you are interested in contributing, there is a [rough list of things to do](https://github.com/nical/lyon/wiki/TODO), and some notes about [experiments](https://github.com/nical/lyon/wiki/Experiments) we should make but haven't gotten to yet.
+If you are interested in contributing, there is some [useful info on the wiki](https://github.com/nical/lyon/wiki/Contribute) and [github issues with the "easy" label](https://github.com/nical/lyon/issues?q=is%3Aissue+is%3Aopen+label%3Aeasy).
 
-There are also various unorganized thoughts dumped along the way in the ["misc" wiki page](https://github.com/nical/lyon/wiki/Misc).
+There are also various unorganized thoughts and anecdotes dumped along the way in the ["misc" wiki page](https://github.com/nical/lyon/wiki/Misc).
