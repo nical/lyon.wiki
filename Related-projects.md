@@ -1,4 +1,4 @@
-# Interetsing projects and Links:
+# Interesting projects and Links:
 
 Here some of the projects doing path rendering on the GPU and some notes about them.
 
