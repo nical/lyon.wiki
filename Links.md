@@ -2,7 +2,7 @@
 
 Here some of the projects doing path rendering on the GPU and some notes about them.
 
-## FastUIDraw
+## FastUIDraw (Intel)
 
 Source code: https://github.com/01org/fastuidraw
 
@@ -16,18 +16,18 @@ Source code: https://github.com/01org/fastuidraw
   * Clips are not anti-aliased
 * Separate solution for glyphs
 
-## NVPath
+## NVPath (Nvidia)
 
 * Stencil-and-cover
 * Use a loop-blinn style shader to render curves to the stencil buffer on the gpu without streaming too much data
 * MSAA
 
-## Direct2D
+## Direct2D (Microsoft)
 
 * Tessellation
 * Uses vertex-aa at least in some of the cases
 
-## Skia (GL backend)
+## Skia GL backend (Google)
 
 Source code: https://github.com/google/skia
 
@@ -43,17 +43,20 @@ TODO: I need to check this, but the code at least contains all of the above.
 
 * Resolution-dependent Tessellation
 * vertex-aa
+* renders small glyphs into an atlas (not sure if done on the CPU or GPU), and big ones on the GPU like other tessellated shapes.
 
 ## Glyphy
 
 Source code: https://github.com/behdad/glyphy
 
 * Vector texture
-  * Very little cpu work but sensible to driver bugs
+  * Very little cpu
+  * Especially sensible to driver bugs
+  * Gotta trust the driver not to fiddle with texture formats behind our back, otherwise the path representation is corrupted.
 
 ## Libtess2
 
 Source code: https://github.com/memononen/libtess2
 
-* Fork of the GLU tessellator
+* Fork of the GLU tessellator (no rendering engine, it is just a tessellator).
   * Half-edge mesh internal representation for paths
