@@ -50,7 +50,7 @@ TODO: I need to check this, but the code at least contains all of the above.
 Source code: https://github.com/behdad/glyphy
 
 * Vector texture
-  * Very little cpu
+  * Very little cpu work
   * Especially sensible to driver bugs
   * Gotta trust the driver not to fiddle with texture formats behind our back, otherwise the path representation is corrupted.
 
