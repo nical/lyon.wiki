@@ -56,7 +56,17 @@ The challenge, when trying to not lose any precision, is that every time the int
 
 One way to mitigate the overflow issue could be to enforce tiled tessellation, with small enough tiles that the limited fixed point range is not an issue anymore. The tessellated geometry can be a lot bigger than the range can describe, by simply adding tiles.
 
-For reference Skia's tessellator stores positions using 16.16 fixed point numbers and uses doubles to compute edge intersections. Since the resulting intersections are not exact, there are a corrective measures that are taken later in the algorithm to correct cases where the imprecision cause some invariants of the algorithm to be broken. This may turn out to be the best compromise (unfortunately).
+For reference Skia's tessellator stores positions using 16.16 fixed point numbers and uses doubles to compute edge intersections. Since the resulting intersections are not exact, there are corrective measures that are taken later in the algorithm to correct cases where the imprecision cause some invariants of the algorithm to be broken. This may turn out to be the best compromise (unfortunately).
+
+# Tessellator performance
+
+## Self-intersections
+
+Initial perf measurements show that about half of the time is spent dealing with intersections. Optimizing the segment-segment intersection routine can improve the situation, but it could be that running a pre-pass that checks as fast as possible whether or not there are self-intersections and skip that part may be the best approach. I think that FastUIDraw's tessellator does something along those lines.
+
+## Tessellating curves
+
+Tessellating the rust logo without the curves is more than twice faster than tessellating a flattened version of the shape with tolerance 0.05. This encourages me to pursue the idea of handling curves in the sweep line rather than flattening beforehand.
 
 # Working with iterators
 
