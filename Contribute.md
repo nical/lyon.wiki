@@ -12,12 +12,11 @@ Since the library is at a very early stage, a good way to contribute is also sim
 
 If you want to contribute to the tessellator itself or learn about how it works, you should probably read the [tessellator wiki page](https://github.com/nical/lyon/wiki/Tessellator) that contains some explanation about the algorithm. The page is very incomplete at the moment but hopefully more content will be added soon.
 
-To see the tessellator in action, run the example program in the examples/glium_tess/ directory.
+To see the tessellator in action, run the example program in the examples/gfx_logo/ directory.
 
 # Branches
 * The [master](https://github.com/nical/lyon/tree/master) branch contains the latest release.
 * Previous releases have their own branch named after their version numbers (for example [branch 0.0.3](https://github.com/nical/lyon/tree/0.0.3))
-* Work is merged in the [inbound](https://github.com/nical/lyon/tree/inbound) branch (the development branch) which is what is eventually merged to master for each release.
 * Big features are usually implemented in their own branch.
 
 It is usually best to rebase external contributions on top of the inbound branch, since this is what it will be most likely merged into.
