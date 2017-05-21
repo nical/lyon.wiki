@@ -7,6 +7,8 @@ The code for the path stroke tessellator is in [tessellation/src/path_stroke.rs]
 Some specific tessellation routines for simpler shapes are implemented in [tessellation/src/basic_shapes.rs](https://github.com/nical/lyon/blob/master/tessellation/src/basic_shapes.rs).
 
 ## How it works
+![Illustration of stroke tessellation](https://rawgit.com/nical/lyon/master/assets/wiki/stroke-tess.svg)
+
 
 The stroke tessellator task as input an iterator of flattened path events (it does not handle bezier curves or arcs).
 Flattened path events give information like "start a new sub-path at this position", "draw a line from the current position to this position", "end the current sub-path drawing a line to the start of the sub path", etc.
