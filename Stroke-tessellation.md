@@ -1,5 +1,3 @@
-## Tessellating strokes
-
 ### Source code
 
 The code for the path stroke tessellator is in [tessellation/src/path_stroke.rs](https://github.com/nical/lyon/blob/master/tessellation/src/path_stroke.rs).
