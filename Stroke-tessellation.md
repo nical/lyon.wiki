@@ -1,12 +1,12 @@
 ## Tessellating strokes
 
-## Source code
+### Source code
 
 The code for the path stroke tessellator is in [tessellation/src/path_stroke.rs](https://github.com/nical/lyon/blob/master/tessellation/src/path_stroke.rs).
 
 Some specific tessellation routines for simpler shapes are implemented in [tessellation/src/basic_shapes.rs](https://github.com/nical/lyon/blob/master/tessellation/src/basic_shapes.rs).
 
-## How it works
+### How it works
 ![Illustration of stroke tessellation](https://rawgit.com/nical/lyon/master/assets/wiki/stroke-tess.svg)
 
 
@@ -17,7 +17,7 @@ The stroke tessellator does not apply the line width. Instead it generates verti
 
 In order to compute the normal for a given vertex, the algorithm needs the positions of the previous and next vertices. This means that as it consumes the path events, the tessellator keeps track of the first, second, current and previous positions. This way, at each `LineTo` event the tessellator can look at the current position the previous position, and the new position pointed by the event to compute the normal for the current vertex and generate the triangles between the previous and current vertices. In other words, the tessellator is always emitting triangles for the previous segment when it receives a new LineTo event.
 
-## SVG specification
+### SVG specification
 
 Stroke specification: https://svgwg.org/specs/strokes/
 
