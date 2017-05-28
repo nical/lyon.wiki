@@ -8,4 +8,5 @@
 * [Thomas (UrbanSolution)](https://github.com/UrbanSolution/)
 * [Evgeniy Reizner (RazrFalcon)](https://github.com/RazrFalcon)
 * [Jeremy Lempereur (o0Ignition0o)](https://github.com/o0Ignition0o)
+* [Emilio Cobos Álvarez (emilio)](https://github.com/emilio)
 * [icefoxen](https://github.com/icefoxen)
