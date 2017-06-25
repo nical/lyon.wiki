@@ -13,3 +13,4 @@
 * [James Kominick (@jaemk)](https://github.com/jaemk)
 * [@dowoncha](https://github.com/dowoncha)
 * [@nivkner](https://github.com/nivkner)
+* [@kuxv](https://github.com/kuxv)
