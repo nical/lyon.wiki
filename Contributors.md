@@ -14,3 +14,4 @@
 * [@dowoncha](https://github.com/dowoncha)
 * [@nivkner](https://github.com/nivkner)
 * [@kuxv](https://github.com/kuxv)
+* [Karl Hobley (@kaedroho)](https://github.com/kaedroho)
