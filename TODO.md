@@ -8,15 +8,17 @@ See the ["Rendering curves (future)"](https://github.com/nical/lyon/wiki/Tessell
 
 To get there we need:
 * (easy) Implement some basic math such as:
- * [ ] Approximating cubic bezier segments and arcs with a sequence of quadratic segments.
+ * [x] Approximating cubic bezier segments and arcs with a sequence of quadratic segments.
  * [ ] compute the intersections between quadratic bezier segments.
-* (hard) intergate in the fill tessellator or write a new tessellator.
+* (hard) integrate in the fill tessellator or write a new tessellator.
+
+Patrick Walton has been working on a similar approach as part of his pathfinder 2 project. It is possible that we'll merge pathfinder 2 and lyon at some point.
 
 ## Implement vertex-aa
 Vertex anti-aliasing consists in extruding a one pixel wide strip around the edge of a shape with a gradient on the transparency. This technique is used by Direct2D, Scaleform and other vector graphics technologies.
 The idea is briefly described on this [blog post by the mapbox team](https://www.mapbox.com/blog/drawing-antialiased-lines/). Implementing vertex-aa in the tessellator is more complicated than mapbox's use-case because of self-intersections, but it is still doable.
 
-## Implement strokes
+## Implement SVG-compliant strokes
 Proper (SVG-compliant) path stroking is hard. We have a naïve implementation that is just a triangle strip along the path which is easy to implement but not correct as soon as there are self-intersections or any kind of overlapping parts in the stroke.
 
 I have not looked into that much yet, but I assume that the "simplest" solution is to generate a fill shape from a stroke path and run it through the fill tessellator. The best way is probably to look at an open-source project that already implements this stroke-to-path feature (Inkscape for example).
