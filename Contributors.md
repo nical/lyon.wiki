@@ -15,3 +15,4 @@
 * [@nivkner](https://github.com/nivkner)
 * [@kuxv](https://github.com/kuxv)
 * [Karl Hobley (@kaedroho)](https://github.com/kaedroho)
+* [Noxivs](https://github.com/Noxivs)
