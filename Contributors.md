@@ -17,3 +17,4 @@
 * [Karl Hobley (@kaedroho)](https://github.com/kaedroho)
 * [@Noxivs](https://github.com/Noxivs)
 * [Anna Liao (@anna-liao)](https://github.com/anna-liao)
+* [@EloD10](https://github.com/EloD10)
