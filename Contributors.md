@@ -18,3 +18,4 @@
 * [@Noxivs](https://github.com/Noxivs)
 * [Anna Liao (@anna-liao)](https://github.com/anna-liao)
 * [@EloD10](https://github.com/EloD10)
+* [@pizzaiter](https://github.com/pizzaiter)
