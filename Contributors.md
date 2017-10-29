@@ -20,3 +20,4 @@
 * [@EloD10](https://github.com/EloD10)
 * [@pizzaiter](https://github.com/pizzaiter)
 * [Caleb Whiting (@whmountains)](https://github.com/whmountains)
+* [Kyle Bostelmann (@bostelk)](https://github.com/bostelk)
