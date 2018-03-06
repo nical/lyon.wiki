@@ -22,3 +22,4 @@
 * [Caleb Whiting (@whmountains)](https://github.com/whmountains)
 * [Kyle Bostelmann (@bostelk)](https://github.com/bostelk)
 * [Orhan Balci (@orhanbalci)](https://github.com/orhanbalci)
+* [Roland Kovacs (@zen3ger)](https://github.com/zen3ger)
