@@ -30,7 +30,8 @@ Source code: https://github.com/01org/fastuidraw
 ## Skia GL backend (Google)
 
 Source code: https://github.com/google/skia
-Skia tessellator presentation: https://docs.google.com/presentation/d/1tyroXtcGwOvU1LPFxVU-vtBiDkLTcxZ62v2S9wqZ77w/edit#slide=id.gb26fbbc26_0_128
+
+* Skia tessellator presentation: https://docs.google.com/presentation/d/1tyroXtcGwOvU1LPFxVU-vtBiDkLTcxZ62v2S9wqZ77w/edit#slide=id.gb26fbbc26_0_128
 
 * Seems to be using a mix of:
   * tessellation
