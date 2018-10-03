@@ -24,3 +24,4 @@
 * [Orhan Balci (@orhanbalci)](https://github.com/orhanbalci)
 * [Roland Kovacs (@zen3ger)](https://github.com/zen3ger)
 * [Rico A. Beti (@SilentByte)](https://github.com/SilentByte)
+* [@msiglreith](https://github.com/msiglreith)
