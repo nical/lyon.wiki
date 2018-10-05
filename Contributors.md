@@ -25,3 +25,4 @@
 * [Roland Kovacs (@zen3ger)](https://github.com/zen3ger)
 * [Rico A. Beti (@SilentByte)](https://github.com/SilentByte)
 * [@msiglreith](https://github.com/msiglreith)
+* [Tom Klein (@kleintom)](https://github.com/kleintom)
