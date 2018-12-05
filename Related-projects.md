@@ -69,3 +69,13 @@ Source code: https://github.com/memononen/libtess2
 Source code: https://github.com/google/font-rs
 
 Font-rs renders glyphs on the CPU but is interesting and the approach could be ported to the GPU. Some notes about it here: https://github.com/nical/lyon/wiki/Misc#font-rs.
+
+## Pathfinder
+
+Source code: https://github.com/pcwalton/pathfinder
+
+Several approaches were tried in pathfinder:
+
+ - (pf2) Tessellation approach based on a trapezoidal partition. each trapezoid generates a bounding rectangle and an "internal" rectangle: the latter is used to pre-fill opaque areas and use the z-buffer to reduce overdraw while the latter contains the equation of the edges on both sides of the trapezoid and renders the curve with anti-aliasing. The approach works generally well but has a few glitches in almost vertical edges (would be fixable with conservative rasterization).
+ - (pf2-text) An approach similar to stencil-and-cover except that it renders the winding number in a float texture with anti-aliasing. Very fast for rather small text but performance degrades quickly with very high resolution so a good solution for text but not great for SVG paths. No overdraw mitigation.
+ - (pf3) Same approach as pf2-text on the GPU but large paths are split into 16x16 tiles which are rasterized independently. A sweep-line algorithm is used to generate the tiles and the algorithm is somewhat similar to a software rasterizer but writes the edges that affect each tile rather than filling pixels. Full tiles are used to discard content from other paths below and reduce overdraw. Promising approach in that it doesn't have the kind of issues that other approaches have with various edge cases, is rather simple to implement and doesn't rely on advanced GPU features. Performance depends on how fast the tiling algorithm is implemented and there's a trade-off between CPU and GPU cost depending on the tile size.
