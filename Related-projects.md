@@ -53,9 +53,17 @@ TODO: I need to check this, but the code at least contains all of the above.
 Source code: https://github.com/behdad/glyphy
 
 * Vector texture
-  * Very little cpu work
+  * Approximates all curves with elliptic arc segments
+  * Very little cpu work except for bézier -> arc approximation
   * Especially sensible to driver bugs
   * Gotta trust the driver not to fiddle with texture formats behind our back, otherwise the path representation is corrupted.
+  * No overdraw mitigation
+
+## Slug
+
+* Similar to glyphy in principle but with quadratic béziers instead of arcs
+* great care taken on numerical stability
+* No overdraw mitigation
 
 ## Libtess2
 
