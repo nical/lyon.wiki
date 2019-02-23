@@ -28,3 +28,4 @@
 * [Tom Klein (@kleintom)](https://github.com/kleintom)
 * [@gralpli](https://github.com/gralpli)
 * [Simon Sapin (@SimonSapin)](https://github.com/SimonSapin)
+* [Jon Hardie (@hardiesoft)](https://github.com/hardiesoft)
