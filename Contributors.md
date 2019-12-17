@@ -30,3 +30,4 @@
 * [Simon Sapin (@SimonSapin)](https://github.com/SimonSapin)
 * [Jon Hardie (@hardiesoft)](https://github.com/hardiesoft)
 * [Bastien (@Dollab)](https://github.com/Dollab)
+* [Artur Sapek (@artursapek)](https://github.com/artursapek)
