@@ -31,4 +31,4 @@
 * [Jon Hardie (@hardiesoft)](https://github.com/hardiesoft)
 * [Bastien (@Dollab)](https://github.com/Dollab)
 * [Artur Sapek (@artursapek)](https://github.com/artursapek)
-* [Aron Granberg (@HalfVoxel)(https://github.com/HalfVoxel)
+* [Aron Granberg (@HalfVoxel)](https://github.com/HalfVoxel)
