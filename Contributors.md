@@ -32,4 +32,4 @@
 * [Bastien (@Dollab)](https://github.com/Dollab)
 * [Artur Sapek (@artursapek)](https://github.com/artursapek)
 * [Aron Granberg (@HalfVoxel)](https://github.com/HalfVoxel)
-* [Benjamin Bouvier (@bjnbvr)](https://github.com/bnjbvr)
+* [Benjamin Bouvier (@bnjbvr)](https://github.com/bnjbvr)
