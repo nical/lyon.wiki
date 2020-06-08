@@ -33,4 +33,4 @@
 * [Artur Sapek (@artursapek)](https://github.com/artursapek)
 * [Aron Granberg (@HalfVoxel)](https://github.com/HalfVoxel)
 * [Benjamin Bouvier (@bnjbvr)](https://github.com/bnjbvr)
-* [Aleksandr Ovchinnikov(@mr1sunshine)](https://github.com/mr1sunshine)
+* [Aleksandr Ovchinnikov (@mr1sunshine)](https://github.com/mr1sunshine)
