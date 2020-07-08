@@ -34,3 +34,4 @@
 * [Aron Granberg (@HalfVoxel)](https://github.com/HalfVoxel)
 * [Benjamin Bouvier (@bnjbvr)](https://github.com/bnjbvr)
 * [Aleksandr Ovchinnikov (@mr1sunshine)](https://github.com/mr1sunshine)
+* [Simon Hausmann (@tronical)](https://github.com/tronical)
