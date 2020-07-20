@@ -35,3 +35,4 @@
 * [Benjamin Bouvier (@bnjbvr)](https://github.com/bnjbvr)
 * [Aleksandr Ovchinnikov (@mr1sunshine)](https://github.com/mr1sunshine)
 * [Simon Hausmann (@tronical)](https://github.com/tronical)
+* [Hiroaki Yutani (@yutannihilation)](https://github.com/yutannihilation)
