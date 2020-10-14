@@ -36,3 +36,4 @@
 * [Aleksandr Ovchinnikov (@mr1sunshine)](https://github.com/mr1sunshine)
 * [Simon Hausmann (@tronical)](https://github.com/tronical)
 * [Hiroaki Yutani (@yutannihilation)](https://github.com/yutannihilation)
+* [Jorge Carrasco (@carrascomj)](https://github.com/carrascomj)
