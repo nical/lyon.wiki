@@ -38,3 +38,4 @@
 * [Hiroaki Yutani (@yutannihilation)](https://github.com/yutannihilation)
 * [Jorge Carrasco (@carrascomj)](https://github.com/carrascomj)
 * [Martin Frances (@martinfrances107)](https://github.com/martinfrances107)
+* [Adrian Wielgosik (@adrian17)](https://github.com/adrian17)
