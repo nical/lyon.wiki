@@ -41,3 +41,5 @@
 * [Adrian Wielgosik (@adrian17)](https://github.com/adrian17)
 * [Carl Schwan (@ognarb)](https://github.com/ognarb)
 * [Eduardo Sánchez Muñoz (@eduardosm)](https://github.com/eduardosm)
+* [Benjamin Halsted (@halzy)](https://github.com/halzy)
+* [Mike Welsh (@Herschel)](https://github.com/Herschel)
