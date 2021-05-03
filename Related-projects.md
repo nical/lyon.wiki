@@ -10,8 +10,9 @@ Source code: https://github.com/01org/fastuidraw
 * Resolution-dependent tessellation
 * Relies a lot on caching geometry.
 * Splits all images into fixed size tiles and store them into a big atlas with padding to avoid sampling artifacts
-  * using an indirection texture
-  * Optimizes solid several tiles filled with the same color into one tile. 
+  * Very similar to a sparse virtual texture
+  * Using an indirection texture
+  * Optimizes when several tiles are filled with the same color into one tile.
 * Uses the depth buffer to clip out (rendering the clip path before)
   * Clips are not anti-aliased
 * Separate solution for glyphs
@@ -26,6 +27,7 @@ Source code: https://github.com/01org/fastuidraw
 
 * Tessellation
 * Uses vertex-aa at least in some of the cases
+* More recent versions do something different for AA (I don't remember what).
 
 ## Skia GL backend (Google)
 
@@ -44,9 +46,9 @@ TODO: I need to check this, but the code at least contains all of the above.
 
 ## Scaleform
 
-* Resolution-dependent Tessellation
+* Full-scene Tessellation
+  * tessellates meshes that contain multiple paths and minimizes overdraw at the tessellation level.
 * vertex-aa
-* renders small glyphs into an atlas (not sure if done on the CPU or GPU), and big ones on the GPU like other tessellated shapes.
 
 ## Glyphy
 
@@ -84,6 +86,64 @@ Source code: https://github.com/pcwalton/pathfinder
 
 Several approaches were tried in pathfinder:
 
- - (pf2) Tessellation approach based on a trapezoidal partition. each trapezoid generates a bounding rectangle and an "internal" rectangle: the latter is used to pre-fill opaque areas and use the z-buffer to reduce overdraw while the latter contains the equation of the edges on both sides of the trapezoid and renders the curve with anti-aliasing. The approach works generally well but has a few glitches in almost vertical edges (would be fixable with conservative rasterization).
+ - (pf2) Tessellation approach based on a trapezoidal partition. Each trapezoid generates a bounding rectangle and an "internal" rectangle: the latter is used to pre-fill opaque areas and use the z-buffer to reduce overdraw while the latter contains the equation of the edges on both sides of the trapezoid and renders the curve with anti-aliasing. The approach works generally well but has a few glitches in almost vertical edges (would be fixable with conservative rasterization).
  - (pf2-text) An approach similar to stencil-and-cover except that it renders the winding number in a float texture with anti-aliasing. Very fast for rather small text but performance degrades quickly with very high resolution so a good solution for text but not great for SVG paths. No overdraw mitigation.
- - (pf3) Same approach as pf2-text on the GPU but large paths are split into 16x16 tiles which are rasterized independently. A sweep-line algorithm is used to generate the tiles and the algorithm is somewhat similar to a software rasterizer but writes the edges that affect each tile rather than filling pixels. Full tiles are used to discard content from other paths below and reduce overdraw. Promising approach in that it doesn't have the kind of issues that other approaches have with various edge cases, is rather simple to implement and doesn't rely on advanced GPU features. Performance depends on how fast the tiling algorithm is implemented and there's a trade-off between CPU and GPU cost depending on the tile size.
+ - (pf3) Same approach as pf2-text on the GPU but large paths are split into 16x16 tiles which are rasterized independently. A sweep-line algorithm is used to generate the tiles and the algorithm is somewhat similar to a software rasterizer but writes the edges that affect each tile rather than filling pixels. Full tiles are used to discard content from other paths below and reduce overdraw.
+  - Explained here: https://nical.github.io/posts/a-look-at-pathfinder.html
+  - Promising approach in that it is less of a numerical stability nightmare than many other approaches, is rather simple to implement and doesn't rely on advanced GPU features.
+  - Performance depends on how fast the tiling algorithm is implemented and there's a trade-off between CPU and GPU cost depending on the tile size.
+  - The sweep-line algorithm was later replaced by the tile decomposition algorithm from the RAVG paper.
+  - A GPU tiling algorithm was later added in addition to the CPU tiling
+  - Also has a compute code path that works like piet-metal
+
+## Ochre
+
+Source code: https://github.com/glowcoil/ochre
+
+RustFest presentation: https://www.youtube.com/watch?v=9MAC3bojeyo
+
+Similar tile-based approach to pathfinder, except mask tiles are rasterized on the CPU.
+
+Even simpler than PF, would run on very old hardware, nothing fancy done on the GPU so very little risk of driver bugs.
+
+## Piet-metal
+
+Source code: https://github.com/linebender/piet-metal Most interesting bits are in https://github.com/linebender/piet-metal/blob/master/TestApp/PietRender.metal (actually quite easy to read).
+
+[Raph Levien](https://raphlinus.github.io/)'s first GPU path rendering experiment.
+
+Architecture explained here https://raphlinus.github.io/rust/graphics/gpu/2019/05/08/modern-2d.html and here https://raphlinus.github.io/rust/graphics/gpu/2020/06/01/piet-gpu-progress.html
+
+ - Entirely in compute shaders
+ - Tile-based architecture (like pathfinder) with 16x16 pixels tiles.
+  - The scene is packed into a big GPU-visible data structure with path commands.
+  - A compute shader first assigns edges to screen-space tiles in a kind of brute-force way by having all wavefronts traverse the whole scene. Wavefronts are organized in blocks of 16x1 tiles so that the edges above and below the row can be quickly discarded in parallel by each thread of the wavefront, using wavefront instructions (ballot) before proceeding with the second part of the shader that assigns remaining edges to tiles horizontally.
+  - The result of the tiling shader is for each 16x16 tile is a list of rendering commands that affect the tile:
+    - Begin/end path + id of the path's pattern
+    - edge (line segment)
+    - a "backdrop" command indicating that the top-left corner of the tile is inside a path
+  - Another compute shader, the rendering shader, reads these commands and render them into the framebuffer. 1 thread per pixel, 1 wavefront per tile.
+    - What's interesting about this approach is that blending happens entirely in registers. Only the final pixel is written into the framebuffer. That's a very important performance win.
+
+Drawbacks:
+ - Dynamic allocation inside a shader is hard (don't know ahead of time how much space to reserve for tile commands).
+ - The whole rendering model is implemented in the rendering shader. For example solid colors, gradients, images, blend modes, etc. are all done inside a switch statement when looping over the commands. Extending the shader with new features is always a risk of making the shader slower (more register hungry, etc.). However this could be mitigated by moving some functionalities into a pass before rendering which bakes any kind of pattern into an image so that the rendering shader treats it as an image.
+ - The tiling code is very simple but may not scale well for some scenes. Issues explained towards the end of this post: https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html
+
+## Piet-gpu
+
+Piet-metal's successor. A similar tile-based architecture, with a very similar rendering shader at the end of the pipeline, however the tiling process is much more sophisticated.
+
+https://raphlinus.github.io/rust/graphics/gpu/2020/06/12/sort-middle.html
+
+ - Inspired by https://research.nvidia.com/publication/high-performance-software-rasterization-gpus
+ - Multi-stage tiling which first bins into large 256x256 pixels bins, and later in small 16x16 tiles.
+ - Part of the reason for intermediate bins is to be able to use shared memory which has a limited size.
+ - Binning in parallel breaks ordering of the commands, so the next stage ("coarse raster") has to sort them back. It then counts edges to allocate spaces for tile drawing commands before writing them out.
+
+Main challenges:
+ - Dynamically allocating memory to make space for drawing commands on the GPU.
+ - Very complicated compute kernels, subject to the whims of poor drivers.
+ - Overall quite complicated.
+
+In my humble opinion this is the most promising approach to rendering large-scale vector graphics on *modern* GPUs. Emphasis on "modern" because it requires advanced compute shader features and it's unclear to me how well it would work on the zoo of buggy hardware and drivers out there, but on the high-end it's quite impressive. There is work underway towards a software fallback using the same shader code but compiled ahead of time to be run on the CPU with SIMD.
