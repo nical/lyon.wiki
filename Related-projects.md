@@ -82,6 +82,15 @@ In my humble opinion this is the most promising approach to rendering large-scal
 
 # Other approaches
 
+## Spinnel
+
+Source code: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/src/graphics/lib/compute/spinel
+
+Fully based on compute shaders.
+
+TODO
+
+
 ## FastUIDraw (Intel)
 
 Source code: https://github.com/01org/fastuidraw
