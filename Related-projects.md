@@ -82,7 +82,7 @@ In my humble opinion this is the most promising approach to rendering large-scal
 
 # Other approaches
 
-## Spinnel
+## Spinel
 
 Source code: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/src/graphics/lib/compute/spinel
 
