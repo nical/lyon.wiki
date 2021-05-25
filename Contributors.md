@@ -44,4 +44,5 @@
 * [Benjamin Halsted (@halzy)](https://github.com/halzy)
 * [Mike Welsh (@Herschel)](https://github.com/Herschel)
 * [simens (@simensgreen)](https://github.com/simensgreen)
-* [Luis Wirth (@LU15W1R7H)](https://github.com/LU15W1R7H) 
+* [Luis Wirth (@LU15W1R7H)](https://github.com/LU15W1R7H)
+* [Sébastien Wagener (@foobar27)](https://github.com/foobar27)
