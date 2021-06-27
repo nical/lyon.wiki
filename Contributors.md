@@ -46,3 +46,4 @@
 * [simens (@simensgreen)](https://github.com/simensgreen)
 * [Luis Wirth (@LU15W1R7H)](https://github.com/LU15W1R7H)
 * [Sébastien Wagener (@foobar27)](https://github.com/foobar27)
+* [Violeta Hernández (@OfficialURL)](https://github.com/OfficialURL)
