@@ -48,3 +48,4 @@
 * [Sébastien Wagener (@foobar27)](https://github.com/foobar27)
 * [Violeta Hernández (@OfficialURL)](https://github.com/OfficialURL)
 * [@gliderkite](https://github.com/gliderkite)
+* [John (@notgull)](https://github.com/notgull)
