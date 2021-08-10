@@ -49,3 +49,4 @@
 * [Violeta Hernández (@OfficialURL)](https://github.com/OfficialURL)
 * [@gliderkite](https://github.com/gliderkite)
 * [John (@notgull)](https://github.com/notgull)
+* [Alex Touchet @atouchet](https://github.com/atouchet)
