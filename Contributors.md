@@ -50,3 +50,4 @@
 * [@gliderkite](https://github.com/gliderkite)
 * [John (@notgull)](https://github.com/notgull)
 * [Alex Touchet @atouchet](https://github.com/atouchet)
+* [Sameer Puri (@sameer)](https://github.com/sameer)
