@@ -52,3 +52,4 @@
 * [Alex Touchet @atouchet](https://github.com/atouchet)
 * [Sameer Puri (@sameer)](https://github.com/sameer)
 * [@CoorFun](https://github.com/CoorFun)
+* [Murty Jones (@murtyjones)](https://github.com/murtyjones)
