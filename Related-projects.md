@@ -12,6 +12,8 @@ Interesting properties of working with tiles:
  - Easy to notice that a tile is entirely covered by an opaque path and discard all of the content that is underneath.
  - Mos of these approaches have a "tiling phase" and a "rendering phase", with a data format in between. The tiling phase usually the most challenging. It's rather easy with this architecture to have different implementations for the tiling phase (potentially falling back to CPU) and pick depending on hardware/driver features and bugs.
 
+I couldn't find source code for the original RAVG paper, however there is a [thesis](https://docs.google.com/file/d/0B-YD8rWEqGgaZE5BY1NKaDBiNjA/edit?resourcekey=0-CfpA9oHUHXHMp-hzn5Igpg) by Ivan Lebel (link on [his blog](https://ivanleben.blogspot.com/2010/12/animated-random-access-vector-graphics.html)) on followup RAVG work with source code at [https://github.com/ileben/RAVG](https://github.com/ileben/RAVG).
+
 ## Pathfinder
 
 Source code: https://github.com/pcwalton/pathfinder
