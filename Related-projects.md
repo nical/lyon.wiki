@@ -88,10 +88,11 @@ In my humble opinion this is the most promising approach to rendering large-scal
 
 Source code: https://fuchsia.googlesource.com/fuchsia/+/refs/heads/main/src/graphics/lib/compute/spinel
 
-Fully based on compute shaders.
+Fully based on compute shaders, also tiling-based.
 
 TODO
 
+There's a rust/webgpu port of some of the ideas behind spinnel here: https://github.com/Kangz/cassia It's a bit easier to digest but a large part of it is running on the CPU instead of the GPU.
 
 ## FastUIDraw (Intel)
 
