@@ -119,9 +119,8 @@ Some technical details in these blog posts: https://web.archive.org/web/20190116
 
 ## Direct2D (Microsoft)
 
-* Tessellation
-* Uses vertex-aa at least in some of the cases
-* More recent versions do something different for AA (I don't remember what).
+* Scanline conversation with trapezoids for edge AA
+* More recent versions use tessellation with Target Independent Rasterization (TIR) which gives a coverage value for an edge which get summed into mask texture.
 
 ## Skia GL backend (Google)
 
