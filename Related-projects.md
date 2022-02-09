@@ -137,6 +137,11 @@ TODO: I need to check this, but the code at least contains all of the above.
 * Skia tessellator presentation: https://docs.google.com/presentation/d/1tyroXtcGwOvU1LPFxVU-vtBiDkLTcxZ62v2S9wqZ77w/edit#slide=id.gb26fbbc26_0_128
 * SKia vertex aa presentation: https://docs.google.com/presentation/d/1DpM5QS6kCkIqQN034Zz6oFm201Gd2wvq6Z30QfWNhcA/edit#slide=id.g18663b9d41_2_0
 
+## nanovg
+
+* Stencil-and-cover
+* vertex-aa. Much easier with stencil-and-cover than with tessellation because they can just extrude the aa "bands" and inset the stenciled geomerty without worrying about self-overlap and folding.
+
 ## Scaleform
 
 * Full-scene Tessellation
