@@ -80,9 +80,7 @@ Main challenges:
  - Very complicated compute kernels, subject to the whims of poor drivers.
  - Overall quite complicated.
 
-In my humble opinion this is the most promising approach to rendering large-scale vector graphics on *modern* GPUs. Emphasis on "modern" because it requires advanced compute shader features and it's unclear to me how well it would work on the zoo of buggy hardware and drivers out there, but on the high-end it's quite impressive. There is work underway towards a software fallback using the same shader code but compiled ahead of time to be run on the CPU with SIMD.
-
-# Other approaches
+In my humble opinion this is the most promising approach to rendering large-scale vector graphics on *modern* GPUs. Emphasis on "modern" because it requires advanced compute shader features and it's unclear to me how well it would work on the zoo of buggy hardware and drivers out there. But on the high-end it's quite impressive. There is work underway towards a software fallback using the same shader code but compiled ahead of time to be run on the CPU with SIMD.
 
 ## Spinel
 
@@ -92,7 +90,9 @@ Fully based on compute shaders, also tiling-based.
 
 TODO
 
-There's a rust/webgpu port of some of the ideas behind spinnel here: https://github.com/Kangz/cassia It's a bit easier to digest but a large part of it is running on the CPU instead of the GPU.
+There's a rust/webgpu port of some of the ideas behind spinel here: https://github.com/Kangz/cassia It's a bit easier to digest but a large part of it is running on the CPU instead of the GPU.
+
+# Other approaches
 
 ## FastUIDraw (Intel)
 
