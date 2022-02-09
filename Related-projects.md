@@ -109,7 +109,7 @@ Source code: https://github.com/01org/fastuidraw
   * Clips are not anti-aliased
 * Separate solution for glyphs
 
-Some technical details in these blog posts: https://01.org/fast-ui-draw/blogs/2016/fast-ui-draw-technical-details-1 and https://01.org/fast-ui-draw/blogs/2016/fast-ui-draw-technical-details-2.
+Some technical details in these blog posts: https://web.archive.org/web/20190116182936/https://01.org/fast-ui-draw/blogs/krogovin/2016/fast-ui-draw-technical-details-1 and https://web.archive.org/web/20190116182939/https://01.org/fast-ui-draw/blogs/krogovin/2016/fast-ui-draw-technical-details-2.
 
 ## NVPath (Nvidia)
 
