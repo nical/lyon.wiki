@@ -189,3 +189,9 @@ Source code: https://github.com/google/font-rs
 
 Font-rs renders glyphs on the CPU but is interesting and the approach could be ported to the GPU. Some notes about it here: https://github.com/nical/lyon/wiki/Misc#font-rs.
 
+
+## vger-rs
+
+Source code: https://github.com/audulus/vger-rs
+
+* Looks similar to pf2 (decompose filled paths into horizontal bands with curve handled on the sides).
