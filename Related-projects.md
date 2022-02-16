@@ -130,7 +130,7 @@ Some technical details in these blog posts: https://web.archive.org/web/20190116
 
 ## Direct2D (Microsoft)
 
-* Scanline conversation with trapezoids for edge AA
+* Scanline conversation with trapezoids for edge AA. See [wpf-gpu-raster](https://github.com/jrmuizel/wpf-gpu-raster/blob/main/src/hwrasterizer.cpp).
 * More recent versions use tessellation with Target Independent Rasterization (TIR) which gives a coverage value for an edge which get summed into mask texture. It looks like the mask texture is atlased to allow batching multiple paths.
 
 ## Skia GL backend (Google)
