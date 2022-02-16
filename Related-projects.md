@@ -92,6 +92,17 @@ TODO
 
 There's a rust/webgpu port of some of the ideas behind spinel here: https://github.com/Kangz/cassia It's a bit easier to digest but a large part of it is running on the CPU instead of the GPU.
 
+The following are observations about cassia, some of it may apply to spinel:
+ - Instead of rasetrizing line segments at the end of the pipeline, edges are broken up into "psegments" which I assume stands for pixel-segments. These encode the following into a single 64 bit integer:
+  - tile x, y
+  - local x, y (within tile, only 3 bits per axis, tiles are 8x8 pixels) 
+  - layer index
+  - area
+  - coverage
+ - There's a sorting pass using the value itself (taking advantage of the tile y, x being at the top the psegment).
+ - See [surpass/src/rasterizer/mod.rs](https://github.com/Kangz/cassia/blob/main/surpass/src/rasterizer/mod.rs) and [surpass/src/segment.rs](https://github.com/Kangz/cassia/blob/main/surpass/src/segment.rs) for the psegment building part (CPU-side).
+ - See [cassia/src/TileWorkgroupRasterizer.cpp](https://github.com/Kangz/cassia/blob/main/cassia/src/TileWorkgroupRasterizer.cpp) for the rasterization (GPU-side).
+
 # Other approaches
 
 ## FastUIDraw (Intel)
@@ -120,7 +131,7 @@ Some technical details in these blog posts: https://web.archive.org/web/20190116
 ## Direct2D (Microsoft)
 
 * Scanline conversation with trapezoids for edge AA
-* More recent versions use tessellation with Target Independent Rasterization (TIR) which gives a coverage value for an edge which get summed into mask texture.
+* More recent versions use tessellation with Target Independent Rasterization (TIR) which gives a coverage value for an edge which get summed into mask texture. It looks like the mask texture is atlased to allow batching multiple paths.
 
 ## Skia GL backend (Google)
 
