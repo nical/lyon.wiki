@@ -103,6 +103,15 @@ The following are observations about cassia, some of it may apply to spinel:
  - See [surpass/src/rasterizer/mod.rs](https://github.com/Kangz/cassia/blob/main/surpass/src/rasterizer/mod.rs) and [surpass/src/segment.rs](https://github.com/Kangz/cassia/blob/main/surpass/src/segment.rs) for the psegment building part (CPU-side).
  - See [cassia/src/TileWorkgroupRasterizer.cpp](https://github.com/Kangz/cassia/blob/main/cassia/src/TileWorkgroupRasterizer.cpp) for the rasterization (GPU-side).
 
+## vger / vger-rs
+
+Source code: https://github.com/audulus/vger-rs and https://github.com/audulus/vger
+
+* On the CPU, paths are decomposed into quadratic bézier curves and binned into horizontal bands via a simple sweep,
+* edges in the bands (and other types of primitives) are assigned to tiles in a shader,
+* in another pass, pixels are rendered by going over the per-tile commmands (like piet's k4).
+* The edges are not flattened, they are rendered as quadratic bézier curves using the ravg distance approximation for aa and something inpsired from loop-blinn for the inside/outstde test.
+
 # Other approaches
 
 ## FastUIDraw (Intel)
@@ -189,9 +198,3 @@ Source code: https://github.com/google/font-rs
 
 Font-rs renders glyphs on the CPU but is interesting and the approach could be ported to the GPU. Some notes about it here: https://github.com/nical/lyon/wiki/Misc#font-rs.
 
-
-## vger-rs
-
-Source code: https://github.com/audulus/vger-rs
-
-* Looks similar to pf2 (decompose filled paths into horizontal bands with curve handled on the sides).
