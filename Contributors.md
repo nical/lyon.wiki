@@ -53,4 +53,5 @@
 * [Sameer Puri (@sameer)](https://github.com/sameer)
 * [@CoorFun](https://github.com/CoorFun)
 * [Murty Jones (@murtyjones)](https://github.com/murtyjones)
-* [Cory Forsstrom (@tarkah)](https://github.com/tarkah) 
+* [Cory Forsstrom (@tarkah)](https://github.com/tarkah)
+* [@Mivik](https://github.com/Mivik)
