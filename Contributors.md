@@ -56,3 +56,4 @@
 * [Cory Forsstrom (@tarkah)](https://github.com/tarkah)
 * [@Mivik](https://github.com/Mivik)
 * [@guest-twenty-one](https://github.com/guest-twenty-one)
+* [Yoshiera (@YoshieraHuang)](https://github.com/YoshieraHuang)
