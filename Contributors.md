@@ -62,3 +62,4 @@
 * [Dan Field (@dnfield)](https://github.com/dnfield)
 * [Alex Touchet (@atouchet)](https://github.com/atouchet)
 * [Mark Wainwright (@wainwrightmark)](https://github.com/wainwrightmark)
+* [Yuri Astrakhan (@nyurik)](https://github.com/nyurik)
