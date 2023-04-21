@@ -64,3 +64,4 @@
 * [Mark Wainwright (@wainwrightmark)](https://github.com/wainwrightmark)
 * [Yuri Astrakhan (@nyurik)](https://github.com/nyurik)
 * [Léo Duret (@hyyking)](https://github.com/hyyking)
+* [Dirk Stolle (#@striezel)](https://github.com/striezel)
