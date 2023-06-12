@@ -163,7 +163,11 @@ TODO: I need to check this, but the code at least contains all of the above.
 ## nanovg
 
 * Stencil-and-cover
-* vertex-aa. Much easier with stencil-and-cover than with tessellation because they can just extrude the aa "bands" and inset the stenciled geomerty without worrying about self-overlap and folding.
+* vertex-aa.
+  * The path geometry is inset by half a pixel to produce a mask via the stencil buffer in typical stencil-and-cover fashion for the non-antialiased (interior) part.
+  * The vertex-aa part (the "fringe") is rendered in a separate draw call, the stencil buffer excluding it from the interior area so that it does not overlap with it. The fringe can self-overlap (presumably causing only minor artifacts at the border, but none inside the shape).
+  * In other words this approach ensures that self-overlaping shapes don't shade pixels twice in the filled area, only potentially on the anti-aliased parts along the border.
+  * Because it uses vertex-aa and blends the coverage of the edges independently, this approach has conflation artifacts.
 
 ## Scaleform
 
