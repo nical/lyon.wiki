@@ -144,6 +144,7 @@ Some technical details in these blog posts: https://web.archive.org/web/20190116
 
 * Scanline conversation with trapezoids for edge AA. See [wpf-gpu-raster](https://github.com/jrmuizel/wpf-gpu-raster/blob/main/src/hwrasterizer.cpp).
 * More recent versions use tessellation with Target Independent Rasterization (TIR) which gives a coverage value for an edge which get summed into mask texture. It looks like the mask texture is atlased to allow batching multiple paths. The mask texture also seems to be tiled.
+  * To render the tiles of the atlas, some "sloppy" geometry (in the sense that it does not perfectly fit the tiles and overflows) is sent and the the contents of each tile is clipped to the tile by applying specific clip distances for the contents of each tile.
 
 ## Skia GL backend (Google)
 
