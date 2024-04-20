@@ -66,3 +66,4 @@
 * [Léo Duret (@hyyking)](https://github.com/hyyking)
 * [Dirk Stolle (@striezel)](https://github.com/striezel)
 * [Conall keane (@konall)](https://github.com/konall)
+* [Henrik Rydgård (@hrydgard)](https://github.com/hrydgard)
