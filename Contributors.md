@@ -67,3 +67,5 @@
 * [Dirk Stolle (@striezel)](https://github.com/striezel)
 * [Conall keane (@konall)](https://github.com/konall)
 * [Henrik Rydgård (@hrydgard)](https://github.com/hrydgard)
+* [Patrick Monaghan (@manpat)](https://github.com/manpat)
+* [Trevor Gross (@tgross35)](https://github.com/tgross35)
